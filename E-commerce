@@ -1,0 +1,447 @@
+class Product:
+    def __init__(self, pid, name, category, brand , price, quantity, discount):
+        self.pid = pid
+        self.name = name
+        self.category = category
+        self.brand = brand
+        self.price = price
+        self.quantity = quantity
+        self. discount = discount
+
+class Ecommerce:
+    def __init__(self):
+        self.products = []
+        self.total_sales = 0
+        self.total_profit = 0
+        self.total_transaction = 0
+
+    # ADD PRODUCT
+    def add_product(self):
+        id = int(input('Enter the product ID : '))
+        for i in self.products:
+            if i.pid == id:
+                print('Product ID already exists')
+                return
+        name = input('Enter the name :')
+        category = input('Enter the category :')
+        brand = input('Enter the brand :')
+        price = int(input('Enter the price :'))
+        quantity= int(input('Enter the quantity :'))
+        discount = float(input('Enter the discount :'))
+        if name == '' or category == '':
+            print('Name and Category are required ')
+            return
+        if price < 0:
+            print('Price values cannot be negative')
+        if discount < 0 or discount > 100:
+            print('Discount must be between 0 and 100')
+            return
+
+        data  = Product(id, name, category, brand ,price ,quantity, discount)
+        self.products.append(data)
+        print('Product added Sucessfully....')
+
+    # READ PRODUCT
+    def product_list(self):
+        if len(self.products) == 0:
+            print('No Products Avaliable')
+            return
+        for i in self.products:
+            print('*'*50)
+            print('ID :', i.pid)
+            print('name :', i.name)
+            print('category :', i.category)
+            print('price :', i.price)
+            print('brand :', i. brand)
+            print('quantity:', i.quantity)
+            print('discount :', i.discount)
+            print('*'*50)
+    # SEARCH PRODUCT
+    def search(self):
+        item = input('Enter the Product Name or Category or Brand :').lower()
+        found = False
+        for  i in self.products:
+            for i  in  self.products:
+                if(i.name.lower() == item) or(i.category.lower() == item) or (i.brand.lower() == item):
+                    print('*'*50)
+                    print('ID :', i.pid)
+                    print('name :', i.name)
+                    print('category :', i.category)
+                    print('price :', i.price)
+                    print('brand :', i. brand)
+                    print('quantity:', i.quantity)
+                    print('discount :', i.discount)
+                    print('*'*50)
+                    found = True
+            if found == False:
+                print('Product Not Found')
+                return
+
+    # UPDATE PRODUCT
+    def update_product(self):
+        id = int(input('Enter the Product ID to update :'))
+        for i in self.products:
+            if i.pid == id:
+                print('1. Update Name')
+                print('2. Update Category')
+                print('3. Update Brand')
+                print('4. Update Price')
+                print('5. Update Quantity')
+                print('6. Update Discount')
+                choice = int(input('Enter the choice to update:'))      
+                if choice == 1:
+                    updated_name = input('Enter the New Product Name :' )
+                    if updated_name == '':
+                        print('Product name cannot be empty')
+                        return
+                    i.name = updated_name
+                elif choice == 2:
+                    updated_category = input('Enter the New Category :')                        
+                    if updated_category == '':
+                        print('Category cannot be empty')
+                        return
+                    i.category = updated_category
+
+                elif choice == 3:
+                    updated_brand = input('Enter the New Brand :')
+                    if updated_brand == '':
+                        print('Brand cannot be empty')
+                        return
+                    i.brand = updated_brand
+                elif choice == 4:
+                    updated_price = int(input('Enter the New Price :'))
+                    if updated_price == '':
+                        print('Price cannot be empty')
+                        return
+                    i.price = updated_price
+                elif choice == 5:
+                        updated_quantity = int(input('Enter the New Quantity :'))
+                        if updated_quantity == '':
+                            print('Quantity cannot be in negative')
+                            return
+                        i.quantity = updated_quantity
+
+                elif choice == 6 :
+                    updated_discount = float (input('Enter the New Discount :'))
+                    if updated_discount < 0 or updated_discount > 100 :
+                       print('Discount must be between  0 and 100')
+                       return
+                    i.discount = updated_discount
+                else:
+                    print('Invalid choice')
+                    return
+                print('Product details got updated sucessfully!....')
+                return
+        print('No Products Found')
+
+   # DELETE PRODUCT
+    def delete_product(self):
+        id = int(input('Enter the Product ID to delete :'))
+        for i in self.products:
+            if i.pid == id:
+                confirm = input('Are you sure want to delete (yes/no)').lower()
+                if confirm == 'yes':
+                    self.products.remove(i)
+                    print('Product Deleted Sucessfully!....')   
+                else:
+                    print('Deletion Unsucessfully')
+                    return
+            else:
+    def options(self):
+        while True:
+            print('************* E-COMMERCE APPLICATION ***********' )
+            print('1. Add Product')
+            print('2. View Products')
+            print('3.Search Products')
+            print('4. Update Products')
+            print('0. Exit')
+
+            choice = int(input('Enter the choice :'))
+            if choice == 1:
+                print('Add the Product')
+                self.add_product()
+            elif choice == 2:              
+                self.product_list()
+            elif choice == 3:
+                self.search()
+            elif choice == 4:
+                print('Update the Product')
+                self.update_product()
+            elif choice == 0:
+                print('Application Closed')
+                break
+            elif choice < 0 or choice > 4:
+                print('Enter the Valid options')
+
+app = Ecommerce()
+app.options()
+
+class Product:
+    def __init__(self, pid, name, category, brand, price, quantity, discount):
+        self.pid = pid
+        self.name = name
+        self.category = category
+        self.brand = brand
+        self.price = price
+        self.quantity = quantity
+        self.discount = discount
+        
+class Ecommerce:
+    def __init__(self):
+        self.products = []
+        self.total_sales = 0
+        self.total_profit = 0
+        self.total_transactions= 0
+    
+    # ADD PRODUCT
+    def add_product(self):
+        id = int(input('Enter the product ID : '))
+        for i in self.products:
+            if i.pid == id:
+               print('Product ID already exists:')
+               return
+            
+        name = input('Enter the Name : ')
+        category = input('Enter the Category : ')
+        brand = input('Enter the Brand : ')
+        price = int(input('Enter the Price : '))
+        quantity = int(input('Enter the Quantity : '))
+        discount = float(input('Enter the Discount : '))
+        if name == '' or category == '':
+            print('Name and Category are required')
+            return
+        if price < 0:
+            print('Price values cannot be negative')
+            return 
+        if discount < 0 or discount > 100:
+            print('Discount must be between 0 and 100')
+            return 
+        
+        data = Product(id, name, category, brand, price, quantity, discount)
+        self.products.append(data)
+        print('Product added Successfully...')
+    
+    # READ PRODUCT
+    def product_list(self):
+        if len(self.products) == 0:
+            print('No Products Available')
+            return
+        for i in self.products:
+            print('*'*50)
+            print('ID : ', i.pid)
+            print('Name : ', i.name)
+            print('Category : ', i.category)
+            print('Brand : ', i.brand)
+            print('Price : ' , i.price)
+            print('Quantity : ', i.quantity)
+            print('Discount : ', i.discount)
+            print('*'*50)
+            
+    # SEARCH PRODUCT
+    def search(self):
+        item = input('Enter the Product Name or Category or Brand : ').lower()
+        found = False
+        for i in self.products:
+            if (i.name.lower() == item) or (i.category.lower() == item) or (i.brand.lower() ==  item):
+                print('*'*50)
+                print('ID : ', i.pid)
+                print('Name : ', i.name)
+                print('Category : ', i.category)
+                print('Brand : ', i.brand)
+                print('Price : ' , i.price)
+                print('Quantity : ', i.quantity)
+                print('Discount : ',i.discount)
+                print('*'*50)
+                found = True
+        if found == False:
+            print('Product Not Found')
+            return
+    # UPDATE PRODUCT:
+    def update_product(self):
+        id = int(input("enter the product id to update :"))
+        for i in self.products:
+            if i.pid == id:
+                print('1. Update Name')
+                print('2. Update Category')
+                print('3. Update brand')
+                print('4.upadte price')
+                print('5. Update Quantity')
+                print('6. Update Discount')
+                choice = int(input("enter the choice to update:"))
+                if choice == 1:
+                    updated_name=input("enter the new Product Name:")
+                    if updated_name == '':
+                        print('Product Name cannot be Empty')
+                        return
+                    i.name=updated_name
+                elif choice == 2:
+                    updated_category=input("enter the new category :")
+                    if updated_category == '':
+                        print("category cannot empty ")
+                        return
+                    i.category = updated_category
+                elif choice == 3:
+                    updated_brand=input("enter the new brand:")
+                    if updated_brand == '':
+                        print("brand cannot be empty")
+                        return
+                    i.brand = updated_brand
+                elif choice == 4:
+                    updated_price=int(input("enter the new price:"))  
+                    if updated_price < 0:
+                        print("price cannot be negative")
+                        return
+                    i.price = updated_price
+                elif choice == 5:
+                    updated_quantity=int(input("enter the new quantity:"))
+                    if updated_quantity < 0:
+                        print("quantity cannot be negative : ")
+                        return
+                    i.quantity = updated_quantity
+                elif choice == 6:
+                    updated_discount=float(input("enter the new discount:"))
+                    if updated_discount < 0 or updated_discount > 100:
+                        print("discount must be between the 0 and 100")
+                        return
+                    i.discount = updated_discount
+                else:
+                    print("Invalid choice ")
+                    return  
+                print("Product Details Got Upadted Successfully.....")
+                return
+        print("No Products Found...")
+
+
+    # DELETE PRODUCT    
+    def delete_product(self):
+        id = int(input('Enter the Product ID to delete: '))
+
+        for i in self.products:
+            if i.pid == id:
+                confirm = input('Are You Sure You Want To Delete (Yes/No):').strip().lower()
+
+            if confirm == 'yes':
+                self.products.remove(i)
+                print("Product deleted Successfully...")
+            else:
+                print("Deletion unsuccessful")
+            return
+
+        print("Product not found")
+                   
+    # SELL PRODUCT
+    def sell_product(self):
+        print("Sell the product")
+
+        pid = int(input("Enter the product ID: "))
+
+        for i in self.products:
+            if i.pid == pid:
+                quantity = int(input("Enter the quantity to sell: "))
+
+                if quantity <= 0:
+                    print("Please enter a valid quantity")
+                    return
+
+                if quantity > i.quantity:
+                    print("Insufficient stock")
+                    return
+
+                original_price = i.price
+                discount = 10
+                discount_amount = original_price * discount / 100
+                final_price = original_price - discount_amount
+
+                total_amount = final_price * quantity
+                i.quantity -= quantity
+
+                print("*" * 40)
+                print("SALES BILL")
+                print("*" * 40)
+                print("Product ID:", i.pid)
+                print("Product name:", i.name)
+                print("Category:", i.category)
+                print("Original Price:", original_price)
+                print("Discount:", str(discount) + "%")
+                print("Discount Amount:", discount_amount)
+                print("Final Unit Price:", final_price)
+                print("Quantity Sold:", quantity)
+                print("Total Amount:", total_amount)
+                print("Remaining Stock:", i.quantity)
+                print("*" * 40)
+                return
+
+        print("Product not found")
+
+            
+    # CATEGORY WISE REPORT
+    def category_report(self):
+        print("Category report")
+
+        category = input("Enter the category: ").strip()
+        found = False
+
+        for i in self.products:
+            if i.category.lower() == category.lower():
+                print("*" * 40)
+                print("CATEGORY REPORT")
+                print("Product ID:", i.pid)
+                print("Product name:", i.name)
+                print("Brand:", i.brand)
+                print("Category:", i.category)
+                print("Price:", i.price)
+                print("Quantity:", i.quantity)
+                print("*" * 40)
+                found = True
+
+        if not found:
+            print("No products found in this category")
+        
+
+       
+        
+    def options(self):
+        while True:
+            print('************* E-COMMERCE APPLICATION ************')
+            print('1. Add Product')
+            print('2. View Products')
+            print('3. Search Products')
+            print('4. Update Products')
+            print('5. Delete products')
+            print('6. Sell Products')
+            print('7. Category report')
+
+            print('0. Exit')
+            choice = int(input('Enter the choice : '))
+            if choice == 1:
+                print('Add the product')
+                self.add_product()
+            elif choice == 2:
+                self.product_list()
+            elif choice == 3:
+                self.search()
+            elif choice == 4:
+                print("update the product")
+                self.update_product()
+            elif choice == 5:
+                print("delete the product")
+                self.delete_product()
+            elif choice == 6:
+                print('sell the product')
+                self.sell_product()
+            elif choice == 7:
+                print('category report')
+                self.category_report()
+
+
+                        
+            elif choice == 0:
+                print('Application Closed')
+                break
+            elif choice < 0 or  choice > 7:
+                print('Enter the valid options')
+
+app = Ecommerce()
+app.options()
+
+                                                                                                    
